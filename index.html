@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dead Tracks</title>
+  <meta name="description" content="Dead Tracks — a 3D zombie train-survival game in your browser. Ride the rails to Haven Valley.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div id="hurt"></div>
+    <div id="vignette"></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+    <div id="hitmarker"></div>
+
+    <div id="route">
+      <div id="route-bar">
+        <div id="route-fill"></div>
+        <div id="route-labels"></div>
+        <div id="route-train" class="route-icon" title="Your train"></div>
+        <div id="route-player" class="route-icon" title="You"></div>
+      </div>
+      <div id="route-text"></div>
+    </div>
+
+    <div class="hud-tl">
+      <div id="class-name" class="dim"></div>
+      <div class="bar hp"><div id="hp-fill"></div><span id="hp-text"></span></div>
+      <div class="bar st"><div id="st-fill"></div></div>
+      <div class="hud-line"><span id="bandages"></span> <span class="dim">· H to use</span></div>
+    </div>
+
+    <div class="hud-tr">
+      <div id="clock"></div>
+      <div id="cash"></div>
+      <div id="bag"></div>
+      <div id="crew"></div>
+    </div>
+
+    <div id="train-panel" class="hud-bl">
+      <div class="tp-gauge"><div id="throttle-fill"></div><div id="throttle-rev"></div></div>
+      <div class="tp-info">
+        <div class="tp-title"><span id="train-name"></span><span id="t-speed"></span></div>
+        <div class="bar fuel"><div id="fuel-fill"></div><span id="fuel-text"></span></div>
+        <div class="tp-row"><span id="t-throttle"></span><span id="t-cargo"></span></div>
+        <div id="t-dist"></div>
+      </div>
+    </div>
+
+    <div class="hud-br">
+      <div id="wpn-name"></div>
+      <div id="ammo"></div>
+    </div>
+    <div id="hotbar"></div>
+    <div id="prompt"></div>
+    <div id="notes"></div>
+    <div id="banner"></div>
+    <div id="click-hint" class="hidden">Click the game to lock your mouse</div>
+    <div id="keys-hint">Tab backpack · R reload · Right-click aim · Esc pause</div>
+  </div>
+
+  <!-- ================= Menu ================= -->
+  <div id="menu" class="hidden">
+    <div class="menu-sky"></div>
+    <div class="menu-inner">
+      <header class="menu-head">
+        <h1 class="logo">Dead Tracks</h1>
+        <p class="tagline">Ride the rails west. Reach Haven Valley.</p>
+      </header>
+      <nav class="menu-tabs">
+        <button data-tab="play" class="active">Ride Out</button>
+        <button data-tab="mp">Multiplayer <span id="mp-dot" class="hidden"></span></button>
+        <button data-tab="depot">Train Depot</button>
+        <button data-tab="guide">How to Play</button>
+        <div class="tickets"><span class="ticket-icon"></span><b id="tix">0</b> tickets</div>
+      </nav>
+      <main id="menu-body"></main>
+      <footer class="menu-foot">
+        <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05"></label>
+        <label>Mouse sensitivity <input id="sens" type="range" min="0.3" max="2.5" step="0.05"></label>
+        <span class="dim">A fan-made, non-commercial game · progress saves in this browser</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="panel" class="hidden"></div>
+
+  <div id="pause" class="hidden">
+    <div class="modal">
+      <h2>Paused</h2>
+      <button id="resume-btn" class="big">Resume</button>
+      <button id="quit-btn" class="ghost">Abandon run</button>
+      <p class="dim" id="pause-note">Abandoning still earns tickets for the distance you covered.</p>
+    </div>
+  </div>
+
+  <div id="end" class="hidden">
+    <div class="modal wide">
+      <h2 id="end-title"></h2>
+      <p id="end-reason" class="dim"></p>
+      <div id="end-stats"></div>
+      <div id="end-tickets"></div>
+      <div class="end-btns">
+        <button id="end-again" class="big">Ride again</button>
+        <button id="end-menu" class="ghost">Main menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading"><div class="logo">Dead Tracks</div><div class="dim">Loading…</div></div>
+
+  <noscript>Dead Tracks needs JavaScript enabled.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
